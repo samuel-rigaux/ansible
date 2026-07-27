@@ -2,9 +2,9 @@
 
 ## Présentation
 
-Ce projet a pour objectif de démontrer l'utilisation d'Ansible dans un contexte d'administration système et de cybersécurité. Le travail consiste à automatiser la configuration de plusieurs serveurs Linux, appliquer des mesures de hardening, mettre en place la collecte de logs, réaliser des contrôles de conformité, simuler une réponse à incident et terminer par le déploiement sécurisé d'une application web simple avec Nginx et HTTPS [file:2].
+Ce projet a pour objectif de démontrer l'utilisation d'Ansible dans un contexte d'administration système et de cybersécurité. Le travail consiste à automatiser la configuration de plusieurs serveurs Linux, appliquer des mesures de hardening, mettre en place la collecte de logs, réaliser des contrôles de conformité, simuler une réponse à incident et terminer par le déploiement sécurisé d'une application web simple avec Nginx et HTTPS  .
 
-Ce dépôt est pensé comme un projet étudiant sérieux, clair et réutilisable. L'objectif n'est pas de faire une infrastructure trop complexe, mais de répondre proprement à l'ensemble du sujet avec une organisation logique, des playbooks compréhensibles et des résultats faciles à démontrer [file:2].
+Ce dépôt est pensé comme un projet étudiant sérieux, clair et réutilisable. L'objectif n'est pas de faire une infrastructure trop complexe, mais de répondre proprement à l'ensemble du sujet avec une organisation logique, des playbooks compréhensibles et des résultats faciles à démontrer  .
 
 ---
 
@@ -19,13 +19,13 @@ Ce projet permet de travailler les points suivants :
 - Automatiser la collecte de logs.
 - Réaliser des vérifications de conformité.
 - Simuler une réponse à incident.
-- Déployer une application web sécurisée avec HTTPS [file:2].
+- Déployer une application web sécurisée avec HTTPS .
 
 ---
 
 ## Contexte
 
-Dans le scénario du sujet, l'étudiant fait partie d'une équipe d'administration système et sécurité au sein de **Starfleet**. La mission est de montrer la puissance d'Ansible pour gérer une infrastructure Linux, renforcer la sécurité des serveurs et automatiser plusieurs tâches utiles en cybersécurité [file:2].
+Dans le scénario du sujet, l'étudiant fait partie d'une équipe d'administration système et sécurité au sein de **Starfleet**. La mission est de montrer la puissance d'Ansible pour gérer une infrastructure Linux, renforcer la sécurité des serveurs et automatiser plusieurs tâches utiles en cybersécurité .
 
 ---
 
@@ -92,7 +92,7 @@ ansible-project/
         └── templates/
 ```
 
-Cette organisation permet de séparer les fichiers selon leur rôle : inventaire, playbooks, templates, variables, fichiers copiés et rôles. Cela répond aussi à la demande du sujet concernant la structuration et la réutilisabilité du projet [file:2].
+Cette organisation permet de séparer les fichiers selon leur rôle : inventaire, playbooks, templates, variables, fichiers copiés et rôles. Cela répond aussi à la demande du sujet concernant la structuration et la réutilisabilité du projet .
 
 ---
 
@@ -100,7 +100,7 @@ Cette organisation permet de séparer les fichiers selon leur rôle : inventaire
 
 ## 1. Installation d'Ansible
 
-Ansible doit être installé sur la machine de contrôle. Cette étape fait partie du sujet, mais dans ce projet elle est considérée comme déjà faite [file:2].
+Ansible doit être installé sur la machine de contrôle. Cette étape fait partie du sujet, mais dans ce projet elle est considérée comme déjà faite  .
 
 Exemple sur Debian/Ubuntu :
 
@@ -119,28 +119,28 @@ ansible --version
 
 ## 2. Configuration SSH
 
-Le sujet demande de générer une paire de clés SSH sur le contrôleur et de distribuer la clé publique sur les machines cibles afin de permettre une connexion sans mot de passe [file:2].
+Le sujet demande de générer une paire de clés SSH sur le contrôleur et de distribuer la clé publique sur les machines cibles afin de permettre une connexion sans mot de passe  .
 
 Exemple :
 
 ```bash
 ssh-keygen -t rsa -b 4096
-ssh-copy-id user@192.168.177.11
-ssh-copy-id user@192.168.177.12
+ssh-copy-id  samuel@192.168.177.11
+ssh-copy-id  samuel@192.168.177.12
 ```
 
 Test :
 
 ```bash
-ssh user@192.168.177.11
-ssh user@192.168.177.12
+ssh  samuel@192.168.177.11
+ssh  samuel@192.168.177.12
 ```
 
 ---
 
 ## 3. Création de l'inventaire
 
-L'inventaire permet à Ansible de savoir quelles machines gérer et dans quels groupes elles se trouvent. Le sujet demande de regrouper les machines par catégories comme `webservers`, `dbservers` et `all_servers` [file:2].
+L'inventaire permet à Ansible de savoir quelles machines gérer et dans quels groupes elles se trouvent. Le sujet demande de regrouper les machines par catégories comme `webservers`, `dbservers` et `all_servers`  .
 
 Créer le fichier `inventory.ini` :
 
@@ -156,7 +156,7 @@ webservers
 dbservers
 
 [all_servers:vars]
-ansible_user=user
+ansible_user= samuel
 ansible_ssh_private_key_file=~/.ssh/id_rsa
 ```
 
@@ -172,7 +172,7 @@ ansible_ssh_private_key_file=~/.ssh/id_rsa
 
 ## 4. Tests initiaux
 
-Le sujet demande de vérifier la connectivité avec un ping Ansible et quelques commandes simples à distance [file:2].
+Le sujet demande de vérifier la connectivité avec un ping Ansible et quelques commandes simples à distance  .
 
 ### Ping Ansible
 
@@ -220,7 +220,7 @@ ansible-playbook -i inventory.ini playbooks/job1_ping.yml
 
 ### 5.2 Vérification de l'état des services
 
-Le sujet demande un playbook pour vérifier l'état des services sur les machines cibles [file:2].
+Le sujet demande un playbook pour vérifier l'état des services sur les machines cibles  .
 
 Fichier : `playbooks/job1_services.yml`
 
@@ -247,7 +247,7 @@ ansible-playbook -i inventory.ini playbooks/job1_services.yml
 
 ### 5.3 Copier un fichier simple
 
-Le sujet demande aussi un playbook pour copier un fichier depuis le contrôleur vers les serveurs [file:2].
+Le sujet demande aussi un playbook pour copier un fichier depuis le contrôleur vers les serveurs  .
 
 Créer `files/test.txt` :
 
@@ -285,7 +285,7 @@ ansible -i inventory.ini all -m command -a "cat /tmp/test.txt"
 
 ### 5.4 Mettre à jour les paquets
 
-Le sujet demande un playbook capable de gérer plusieurs distributions Linux avec `apt` pour Debian/Ubuntu et `yum` pour Rocky/CentOS [file:2].
+Le sujet demande un playbook capable de gérer plusieurs distributions Linux avec `apt` pour Debian/Ubuntu et `yum` pour Rocky/CentOS  .
 
 Fichier : `playbooks/job1_update.yml`
 
@@ -319,7 +319,7 @@ ansible-playbook -i inventory.ini playbooks/job1_update.yml
 
 ## 1. Gestion sécurisée des utilisateurs et groupes
 
-Le sujet demande de supprimer certains utilisateurs par défaut jugés inutiles ou à risque, puis de créer un administrateur dédié nommé `ansible_admin` avec un mot de passe haché et un accès `sudo` ou `wheel` [file:2].
+Le sujet demande de supprimer certains utilisateurs par défaut jugés inutiles ou à risque, puis de créer un administrateur dédié nommé `ansible_admin` avec un mot de passe haché et un accès `sudo` ou `wheel`  .
 
 Fichier : `playbooks/job2_users.yml`
 
@@ -370,7 +370,7 @@ Le sujet demande de :
 - désactiver l'authentification par mot de passe ;
 - changer le port SSH vers `2002` ;
 - désactiver `X11Forwarding` ;
-- redémarrer le service SSH [file:2].
+- redémarrer le service SSH  .
 
 Fichier : `playbooks/job2_ssh.yml`
 
@@ -427,7 +427,7 @@ Avant d'appliquer ce playbook, il faut être certain que la connexion SSH par cl
 
 ## 3. Configuration du pare-feu
 
-Le sujet demande d'installer et configurer `ufw`, de bloquer le trafic entrant par défaut, puis d'autoriser le port SSH `2002`, HTTP `80` et HTTPS `443` [file:2].
+Le sujet demande d'installer et configurer `ufw`, de bloquer le trafic entrant par défaut, puis d'autoriser le port SSH `2002`, HTTP `80` et HTTPS `443`  .
 
 Fichier : `playbooks/job2_firewall.yml`
 
@@ -480,7 +480,7 @@ ansible-playbook -i inventory.ini playbooks/job2_firewall.yml
 
 ## 4. Désactivation des services inutiles
 
-Le sujet demande d'identifier et désactiver des services système non essentiels, par exemple `cups` ou `avahi-daemon`, avec prudence [file:2].
+Le sujet demande d'identifier et désactiver des services système non essentiels, par exemple `cups` ou `avahi-daemon`, avec prudence  .
 
 Fichier : `playbooks/job2_disable_services.yml`
 
@@ -518,7 +518,7 @@ ansible-playbook -i inventory.ini playbooks/job2_disable_services.yml
 
 ## 1. Déploiement de Filebeat pour la gestion des logs
 
-Le sujet demande d'installer Filebeat sur les machines cibles, de configurer `filebeat.yml` avec un template Jinja2, d'activer les modules `system` et `auditd` si possible, et de simuler l'envoi des logs vers une destination fictive [file:2].
+Le sujet demande d'installer Filebeat sur les machines cibles, de configurer `filebeat.yml` avec un template Jinja2, d'activer les modules `system` et `auditd` si possible, et de simuler l'envoi des logs vers une destination fictive  .
 
 ### Template `templates/filebeat.yml.j2`
 
@@ -586,7 +586,7 @@ Le sujet demande de :
 
 - vérifier les fichiers critiques ;
 - détecter les mots de passe vides ;
-- rechercher les répertoires avec permissions `777` [file:2].
+- rechercher les répertoires avec permissions `777`  .
 
 Fichier : `playbooks/job3_compliance.yml`
 
@@ -638,7 +638,7 @@ ansible-playbook -i inventory.ini playbooks/job3_compliance.yml
 
 ## 3. Durcissement du noyau et des politiques de mot de passe
 
-Le sujet demande de configurer des paramètres `sysctl` et de renforcer les règles de mots de passe via PAM ou `login.defs` [file:2].
+Le sujet demande de configurer des paramètres `sysctl` et de renforcer les règles de mots de passe via PAM ou `login.defs`  .
 
 Fichier : `playbooks/job3_sysctl_pam.yml`
 
@@ -683,7 +683,7 @@ Selon la distribution, la partie PAM peut être différente. Pour un projet étu
 
 ## 4. Introduction aux rôles Ansible
 
-Le sujet demande de créer au moins un rôle, par exemple `hardening_base`, afin d'améliorer l'organisation et la réutilisabilité [file:2].
+Le sujet demande de créer au moins un rôle, par exemple `hardening_base`, afin d'améliorer l'organisation et la réutilisabilité  .
 
 ### Création du rôle
 
@@ -737,7 +737,7 @@ ansible-playbook -i inventory.ini playbooks/job3_role_apply.yml
 
 ## 1. Déploiement d'un IDS/IPS simple
 
-Le sujet autorise l'installation de **Snort** ou **Suricata**. Dans ce projet, Suricata est choisi car il est simple à installer et adapté à une démonstration de TP [file:2].
+Le sujet autorise l'installation de **Snort** ou **Suricata**. Dans ce projet, Suricata est choisi car il est simple à installer et adapté à une démonstration de TP  .
 
 Fichier : `playbooks/job4_ids.yml`
 
@@ -775,7 +775,7 @@ Le sujet demande de préparer manuellement un fichier suspect, puis de créer un
 - arrête un service potentiellement compromis ;
 - place le fichier en quarantaine ;
 - collecte des informations de diagnostic ;
-- écrit une notification sur le contrôleur [file:2].
+- écrit une notification sur le contrôleur  .
 
 ### Préparation
 
@@ -850,7 +850,7 @@ ansible-playbook -i inventory.ini playbooks/job4_incident.yml
 
 ## 3. Utilisation d'Ansible Vault
 
-Le sujet demande de démontrer l'utilisation d'Ansible Vault pour protéger des informations sensibles comme un mot de passe ou une clé API fictive [file:2].
+Le sujet demande de démontrer l'utilisation d'Ansible Vault pour protéger des informations sensibles comme un mot de passe ou une clé API fictive  .
 
 ### Créer un fichier chiffré
 
@@ -882,7 +882,7 @@ ansible-playbook -i inventory.ini playbooks/job5_secure_web.yml --ask-vault-pass
 
 ## 4. Gestion des faits (Facts)
 
-Le sujet demande d'utiliser le module `setup` ou les facts Ansible pour afficher des informations système comme la version de l'OS et la quantité de RAM [file:2].
+Le sujet demande d'utiliser le module `setup` ou les facts Ansible pour afficher des informations système comme la version de l'OS et la quantité de RAM  .
 
 Fichier : `playbooks/job4_facts.yml`
 
@@ -912,7 +912,7 @@ ansible-playbook -i inventory.ini playbooks/job4_facts.yml
 
 ## 1. Déploiement sécurisé d'une application web simple
 
-Le sujet demande de déployer une page HTML statique sur le serveur web avec Nginx, appliquer les mesures de hardening, configurer HTTPS avec un certificat auto-signé, intégrer Filebeat pour les logs Nginx et redémarrer le service [file:2].
+Le sujet demande de déployer une page HTML statique sur le serveur web avec Nginx, appliquer les mesures de hardening, configurer HTTPS avec un certificat auto-signé, intégrer Filebeat pour les logs Nginx et redémarrer le service  .
 
 ### Template `templates/nginx.conf.j2`
 
@@ -1014,7 +1014,7 @@ Le `-k` est utilisé car le certificat est auto-signé.
 
 ## 2. Optimisation et structure des playbooks
 
-Le sujet demande ensuite d'améliorer l'organisation générale du projet avec des blocs, des handlers, des variables et des templates Jinja2 [file:2].
+Le sujet demande ensuite d'améliorer l'organisation générale du projet avec des blocs, des handlers, des variables et des templates Jinja2  .
 
 ### Bonnes pratiques appliquées dans ce dépôt
 
@@ -1057,7 +1057,7 @@ Le sujet demande de produire un rapport synthétique contenant :
 - les mesures de sécurité mises en place ;
 - les difficultés rencontrées ;
 - les solutions apportées ;
-- une conclusion sur l'intérêt d'Ansible en cybersécurité [file:2].
+- une conclusion sur l'intérêt d'Ansible en cybersécurité  .
 
 Ce README remplit déjà une grande partie de ce rôle, car il présente :
 
@@ -1144,7 +1144,7 @@ Si le port SSH passe à `2002`, il faut penser à adapter la connexion SSH et é
 Exemple :
 
 ```bash
-ssh -p 2002 user@192.168.177.11
+ssh -p 2002  samuel@192.168.177.11
 ```
 
 On peut aussi préciser le port dans l'inventaire si nécessaire.
@@ -1193,7 +1193,7 @@ Le certificat étant auto-signé, le navigateur affichera un avertissement de s�
 - les facts sont exploités ;
 - Nginx est déployé en HTTPS ;
 - la page web est accessible ;
-- le projet est organisé et présentable [file:2].
+- le projet est organisé et présentable  .
 
 ---
 
@@ -1203,10 +1203,10 @@ Ce projet permet de développer les compétences suivantes :
 
 - Administrer et sécuriser des infrastructures systèmes.
 - Administrer et sécuriser des infrastructures réseaux.
-- Mettre en production des évolutions d'infrastructure [file:2].
+- Mettre en production des évolutions d'infrastructure  .
 
 ---
 
 # Conclusion
 
-Ce projet montre qu'Ansible est un outil très utile pour automatiser des tâches d'administration système et de cybersécurité. Même sur une petite infrastructure, il permet de gagner du temps, de standardiser les configurations, de réduire les erreurs manuelles et de rendre les déploiements plus propres et plus reproductibles [file:2].
+Ce projet montre qu'Ansible est un outil très utile pour automatiser des tâches d'administration système et de cybersécurité. Même sur une petite infrastructure, il permet de gagner du temps, de standardiser les configurations, de réduire les erreurs manuelles et de rendre les déploiements plus propres et plus reproductibles  .
